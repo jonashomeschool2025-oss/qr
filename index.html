@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple-Inspired QR Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <main class="app-shell">
+      <section class="panel controls">
+        <h1>QR Studio</h1>
+        <p class="subtitle">Modern, Apple-style QR generator with rich visual customization.</p>
+
+        <label>
+          Content
+          <input id="qr-data" type="text" placeholder="https://example.com" />
+        </label>
+
+        <div class="grid">
+          <label>
+            Width
+            <input id="qr-size" type="range" min="180" max="640" value="320" />
+          </label>
+          <label>
+            Margin
+            <input id="qr-margin" type="range" min="0" max="40" value="18" />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Dot style
+            <select id="dots-type">
+              <option value="square">Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="dots">Dots</option>
+              <option value="classy">Classy</option>
+              <option value="classy-rounded">Classy Rounded</option>
+              <option value="extra-rounded">Extra Rounded</option>
+            </select>
+          </label>
+          <label>
+            Corner style
+            <select id="corners-square-type">
+              <option value="square">Square</option>
+              <option value="extra-rounded">Extra Rounded</option>
+              <option value="dot">Dot</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Foreground
+            <input id="fg-color" type="color" value="#121212" />
+          </label>
+          <label>
+            Background
+            <input id="bg-color" type="color" value="#ffffff" />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Gradient start
+            <input id="grad-start" type="color" value="#4f46e5" />
+          </label>
+          <label>
+            Gradient end
+            <input id="grad-end" type="color" value="#06b6d4" />
+          </label>
+        </div>
+
+        <div class="row toggles">
+          <label class="switch">
+            <input id="use-gradient" type="checkbox" checked />
+            <span>Use gradient</span>
+          </label>
+          <label class="switch">
+            <input id="transparent-bg" type="checkbox" />
+            <span>Transparent background</span>
+          </label>
+        </div>
+
+        <label>
+          Center logo URL (optional)
+          <input id="logo-url" type="url" placeholder="https://.../logo.png" />
+        </label>
+
+        <div class="actions">
+          <button id="generate" class="btn primary">Generate</button>
+          <button id="download-png" class="btn">Download PNG</button>
+          <button id="download-svg" class="btn">Download SVG</button>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="preview-header">
+          <h2>Preview</h2>
+          <span id="status">Ready</span>
+        </div>
+        <div class="qr-stage" id="qr-stage"></div>
+        <p class="hint">Tip: Try rounded dots + gradient + transparent background for a native-feeling look.</p>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
